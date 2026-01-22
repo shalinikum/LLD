@@ -8,6 +8,7 @@ public class LRUCache<K,V> {
     private final DoublyLinkedList<K,V> dll;
     
     public LRUCache(int capacity) {
+        if(capacity <= 0)throw new IllegalArgumentException("Capacity must be greater than zero");
         this.capacity = capacity;
         this.map = new HashMap<>();
         this.dll = new DoublyLinkedList<>();
